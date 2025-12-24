@@ -1,0 +1,53 @@
+login js = logic login 
+JAVA SCRIPT 
+
+
+
+
+
+// 🔐 CONFIGURATION (replace with your values)
+const poolData = {
+  UserPoolId: "YOUR_USER_POOL_ID",
+  ClientId: "YOUR_APP_CLIENT_ID"
+};
+
+const userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  const authenticationData = {
+    Username: email,
+    Password: password
+  };
+
+  const authenticationDetails =
+    new AmazonCognitoIdentity.AuthenticationDetails(authenticationData);
+
+  const userData = {
+    Username: email,
+    Pool: userPool
+  };
+
+  const cognitoUser =
+    new AmazonCognitoIdentity.CognitoUser(userData);
+
+  cognitoUser.authenticateUser(authenticationDetails, {
+    onSuccess: function (result) {
+      message.style.color = "green";
+      message.innerText = "Login successful ✅";
+
+      console.log("ID Token:", result.getIdToken().getJwtToken());
+      console.log("Access Token:", result.getAccessToken().getJwtToken());
+    },
+
+    onFailure: function (err) {
+      message.style.color = "red";
+      message.innerText = err.message || "Login failed ❌";
+    }
+  });
+});

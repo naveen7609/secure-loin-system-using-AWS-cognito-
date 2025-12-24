@@ -1,0 +1,43 @@
+logic of signup.js
+
+
+
+
+// 🔐 CONFIGURATION (replace with your values)
+const poolData = {
+  UserPoolId: "YOUR_USER_POOL_ID",
+  ClientId: "YOUR_APP_CLIENT_ID"
+};
+
+const userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+
+document.getElementById("signupForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  const attributeList = [];
+
+  const dataEmail = {
+    Name: "email",
+    Value: email
+  };
+
+  attributeList.push(
+    new AmazonCognitoIdentity.CognitoUserAttribute(dataEmail)
+  );
+
+  userPool.signUp(email, password, attributeList, null, function (err, result) {
+    if (err) {
+      message.style.color = "red";
+      message.innerText = err.message || "Signup failed ❌";
+      return;
+    }
+
+    message.style.color = "green";
+    message.innerText =
+      "Signup successful ✅ Please verify your email before login.";
+  });
+});

@@ -1,0 +1,138 @@
+🔄 Project Flow – Secure Login System using AWS Cognito
+1️⃣ Admin & Security Setup
+
+Root AWS account used only once
+
+Dedicated IAM admin user created
+
+MFA enabled for admin access
+
+Least-privilege mindset followed
+
+⬇️
+
+2️⃣ Cognito User Pool Configuration
+
+Cognito User Pool created
+
+Email-based authentication enabled
+
+Strong password policy enforced
+
+Email verification configured
+
+Free-tier email delivery (Cognito default)
+
+⬇️
+
+3️⃣ Identity Access (Secure Configuration)
+
+Identity access enabled due to UI requirement
+
+Guest access disabled
+
+No Google / SAML federation
+
+IAM roles created with no permissions
+
+No direct AWS resource access
+
+⬇️
+
+4️⃣ User & Role Management
+
+Cognito group created: Admins
+
+Admin user manually created
+
+Users added to appropriate groups
+
+Role separation enforced
+
+⬇️
+
+5️⃣ User Sign-Up Flow
+
+User opens login page
+
+Enters email & password
+
+Cognito validates password policy
+
+Verification email sent
+
+User account activated after verification
+
+⬇️
+
+6️⃣ User Login Flow
+
+User enters credentials
+
+Cognito authenticates user
+
+On success:
+
+ID Token
+
+Access Token
+
+Refresh Token issued
+
+On failure:
+
+Secure warning message shown
+
+No sensitive information leaked
+
+⬇️
+
+7️⃣ Authentication Validation
+
+JWT tokens issued by Cognito
+
+Tokens used for session validation
+
+Token expiration handled securely
+
+No credentials stored client-side
+
+⬇️
+
+8️⃣ Testing & Verification
+
+Login tested with real users
+
+Incorrect password triggers warning
+
+Successful login validated
+
+Admin vs normal user behavior verified
+
+⬇️
+
+9️⃣ Security Controls Summary
+
+No root usage post-setup
+
+No guest or anonymous access
+
+No AWS credentials exposed
+
+Free-tier safe services only
+
+Reduced attack surface by design
+
+⬇️
+
+🔮 Future Flow (Planned Enhancements)
+
+API Gateway protected by Cognito Authorizer
+
+Lambda backend validation
+
+Role-based access control (RBAC)
+
+CloudWatch logging & alerts
+
+AWS WAF protection
